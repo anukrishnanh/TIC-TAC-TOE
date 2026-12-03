@@ -1,0 +1,105 @@
+/* ---------- Colors in one place (easy to change!) ---------- */
+:root {
+  --x-color: #ff4d6d;      /* pink-red for X */
+  --o-color: #0096c7;      /* blue for O */
+  --win-color: #ffd166;    /* yellow for winning cells */
+  --card-color: #ffffff;
+  --text-color: #2b2d42;
+}
+
+/* ---------- Page background and centering ---------- */
+body {
+  margin: 0;
+  min-height: 100vh;                       /* at least the full screen height */
+  display: flex;                           /* flexbox centers the game... */
+  justify-content: center;                 /* ...horizontally */
+  align-items: center;                     /* ...and vertically */
+  background: linear-gradient(135deg, #7b2ff7, #f107a3, #ff9a44);
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text-color);
+}
+
+/* ---------- The game container (the white card) ---------- */
+.game {
+  background: var(--card-color);
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  width: min(92vw, 380px);                 /* responsive: never wider than 380px */
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+/* ---------- Status message ---------- */
+.status {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 0 0 16px;
+  transition: color 0.3s;
+}
+.status.x-turn { color: var(--x-color); }
+.status.o-turn { color: var(--o-color); }
+.status.game-end { color: var(--text-color); }
+
+/* ---------- The board: a 3-column grid ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3 equal columns */
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* When the game ends, the board stops reacting to clicks */
+.board.finished {
+  pointer-events: none;
+}
+
+/* ---------- Each cell ---------- */
+.cell {
+  aspect-ratio: 1 / 1;                     /* keeps every cell a perfect square */
+  font-size: clamp(2.5rem, 14vw, 4rem);    /* big text that shrinks on small screens */
+  font-weight: bold;
+  background: #f1f3f9;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+/* Hover effect only on empty cells (:empty means no X or O inside) */
+.cell:empty:hover {
+  background: #dfe4f5;
+  transform: scale(1.05);
+}
+
+/* X and O look different */
+.cell.x { color: var(--x-color); cursor: not-allowed; }
+.cell.o { color: var(--o-color); cursor: not-allowed; }
+
+/* The three winning cells */
+.cell.winning {
+  background: var(--win-color);
+  transform: scale(1.08);
+}
+
+/* ---------- Restart button ---------- */
+.restart-btn {
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background: var(--text-color);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.restart-btn:hover {
+  background: #7b2ff7;
+  transform: translateY(-2px);
+}
